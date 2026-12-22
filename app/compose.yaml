@@ -1,0 +1,16 @@
+# Développement local : docker compose up --build, puis http://localhost:8090
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8090:8080"]
+    environment:
+      REDIS_ADDR: redis:6379
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [redis]
+  redis:
+    image: redis:8.12.2-alpine
+    volumes: ["scores:/data"]
+volumes:
+  scores:

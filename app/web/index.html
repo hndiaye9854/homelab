@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friday Deploy</title>
+<meta name="description" content="Un jeu de survie : garde la production en vie un vendredi soir.">
+<meta name="theme-color" content="#191423">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="game" aria-label="Zone de jeu"></canvas>
+
+<div id="hud" hidden>
+  <div class="xpbar"><div id="xp"></div></div>
+  <div class="left">
+    <div class="hpbar"><div id="hp"></div><span id="hp-text"></span></div>
+    <div id="level"></div>
+    <div id="upgrades"></div>
+  </div>
+  <div id="clock">17:00</div>
+  <div class="right"><div id="score">0</div><div id="combo"></div></div>
+  <button id="pause-btn" type="button">Pause</button>
+  <button id="rollback" type="button"><span id="rollback-fill"></span><b>Rollback</b><small>Espace</small></button>
+  <div id="alert" role="status" hidden></div>
+</div>
+
+<main id="menu" class="screen">
+  <div class="intro">
+    <h1>Friday<br>Deploy</h1>
+    <p class="lead">Il est 17:00, on est vendredi, et quelqu’un vient de déployer en production. Tiens jusqu’à 18:00.</p>
+    <button id="start" class="primary" type="button">Déployer quand même</button>
+    <ul class="help">
+      <li class="kb"><kbd>ZQSD</kbd> ou <kbd>flèches</kbd> pour bouger. Le tir est automatique.</li>
+      <li class="kb"><kbd>Espace</kbd> pour un rollback : tu reviens 3 secondes en arrière, avec ta vie.</li>
+      <li class="tc">Glisse le doigt pour bouger. Le tir est automatique.</li>
+      <li class="tc">Rollback : tu reviens 3 secondes en arrière, avec ta vie.</li>
+    </ul>
+    <button id="mute" class="link" type="button"></button>
+  </div>
+  <section class="board"><h2>Classement</h2><ol id="menu-board"></ol></section>
+  <p id="info"></p>
+</main>
+
+<section id="levelup" class="screen" hidden><h2>Choisis une amélioration</h2><div id="cards"></div></section>
+
+<section id="pause" class="screen" hidden><h2>En pause</h2><button id="resume" class="primary" type="button">Reprendre</button></section>
+
+<section id="end" class="screen" hidden>
+  <div class="intro">
+    <h2 id="end-title"></h2>
+    <p id="end-text"></p>
+    <div id="end-score"></div>
+    <p id="end-best"></p>
+    <p id="end-stats"></p>
+    <form id="save"><label for="name">Ton pseudo</label><div><input id="name" maxlength="16" required autocomplete="nickname"><button type="submit">Enregistrer</button></div></form>
+    <p id="save-msg" role="status"></p>
+    <div class="actions"><button id="again" class="primary" type="button">Redéployer</button><button id="home" class="link" type="button">Menu</button></div>
+  </div>
+  <section class="board"><h2>Classement</h2><ol id="end-board"></ol></section>
+</section>
+</body>
+</html>
