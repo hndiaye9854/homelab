@@ -24,6 +24,11 @@ spec:
           env:
             - name: REDIS_ADDR
               value: friday-redis:6379
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: friday-redis
+                  key: password
           ports:
             - name: http
               containerPort: 8080

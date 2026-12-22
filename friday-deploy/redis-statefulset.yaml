@@ -24,6 +24,14 @@ spec:
             - redis-server
             - --appendonly
             - "yes"
+            - --requirepass
+            - $(REDIS_PASSWORD)
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: friday-redis
+                  key: password
           ports:
             - name: redis
               containerPort: 6379
