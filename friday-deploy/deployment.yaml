@@ -6,7 +6,7 @@ metadata:
   labels:
     app: friday-deploy
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: friday-deploy
@@ -21,6 +21,9 @@ spec:
         - name: friday-deploy
           image: friday-deploy:0.1.0
           imagePullPolicy: IfNotPresent
+          env:
+            - name: REDIS_ADDR
+              value: friday-redis:6379
           ports:
             - name: http
               containerPort: 8080

@@ -1,0 +1,19 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: friday-redis
+  labels:
+    app: friday-redis
+
+spec:
+  clusterIP: None
+
+  selector:
+    app: friday-redis
+
+  ports:
+    - name: redis
+      protocol: TCP
+      port: 6379
+      targetPort: redis
