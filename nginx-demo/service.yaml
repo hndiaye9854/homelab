@@ -4,7 +4,7 @@ metadata:
   name: nginx-demo
   namespace: default
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: nginx-demo
   ports:
@@ -12,4 +12,3 @@ spec:
       protocol: TCP
       port: 80
       targetPort: 80
-      nodePort: 30080

@@ -1,0 +1,25 @@
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: nginx-demo
+  namespace: default
+  labels:
+    app: nginx-demo
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: demo.lab.hamidnd.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nginx-demo
+                port:
+                  name: http
+

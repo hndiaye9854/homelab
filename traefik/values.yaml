@@ -1,0 +1,18 @@
+
+# Exposition de Traefik
+service:
+  enabled: true
+  spec:
+    type: NodePort
+# Configuration du point d'entrée HTTP
+ports:
+  web:
+    port: 8000
+    exposedPort: 80
+    expose:
+      nodePort: 30081
+      default: true
+
+  websecure:
+    expose:
+      default: false
