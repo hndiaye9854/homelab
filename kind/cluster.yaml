@@ -1,0 +1,28 @@
+# Cluster kind de la machine Debian, accessible uniquement par Tailscale.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: debian
+networking:
+  # Le serveur d API n écoute que sur l IP Tailscale de la machine :
+  # joignable depuis les appareils du réseau Tailscale, invisible pour le
+  # réseau local.
+  apiServerAddress: "100.121.209.82"
+  apiServerPort: 6443
+kubeadmConfigPatches:
+  # Noms acceptés par le certificat du serveur d API, en plus de l IP.
+  - |
+    kind: ClusterConfiguration
+    apiServer:
+      certSANs:
+        - "debian"
+        - "debian.tail8471c0.ts.net"
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 80
+        listenAddress: "100.121.209.82"
+      - containerPort: 30443
+        hostPort: 443
+        listenAddress: "100.121.209.82"

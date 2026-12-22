@@ -1,18 +1,10 @@
-
-# Exposition de Traefik
+# Traefik : seule entrée HTTP(S) du cluster.
 service:
-  enabled: true
   spec:
     type: NodePort
-# Configuration du point d'entrée HTTP
+
 ports:
   web:
-    port: 8000
-    exposedPort: 80
-    expose:
-      nodePort: 30081
-      default: true
-
+    nodePort: 30080
   websecure:
-    expose:
-      default: false
+    nodePort: 30443
